@@ -7,7 +7,7 @@
     <meta name="description" content="Praktická cesta k tvorbe 2D hier v Godote, vlastným tempom.">
     <title>Godot Fieldnotes — 2D vývoj hier, checkpoint po checkpointe</title>
     <link rel="stylesheet" href="styles.css">
-    <script src="app.js" defer></script>
+    <script type="module" src="app.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main" data-i18n="skip">Preskočiť na obsah</a>
@@ -55,10 +55,10 @@
           </div>
           <div class="route-sample">
             <span class="route-line" aria-hidden="true"></span>
-            <span class="route-point route-point-done" aria-hidden="true"><span>✓</span></span>
             <span class="route-point route-point-current" aria-hidden="true"><span>1</span></span>
             <span class="route-point route-point-next" aria-hidden="true"><span>2</span></span>
-            <span class="route-point route-point-next route-point-last" aria-hidden="true"><span>…</span></span>
+            <span class="route-point route-point-last" aria-hidden="true"><span>…</span></span>
+            <span class="route-point" aria-hidden="true"><span>8</span></span>
           </div>
           <div class="route-caption route-caption-bottom">
             <span data-i18n="routeStart">Godot základy</span>
@@ -71,52 +71,52 @@
         <div class="roadmap-heading">
           <div>
             <p class="eyebrow" data-i18n="pathEyebrow">Mapa učenia</p>
-            <h2 data-i18n="pathTitle">Začni tu</h2>
+            <h2 data-i18n="pathTitle">Osem checkpointov</h2>
           </div>
           <p class="path-note" data-i18n="pathNote">Odporúčané poradie, otvorená cesta.</p>
         </div>
 
-        <div class="path-body">
-          <div class="path-rail" aria-hidden="true">
-            <span class="rail-line"></span>
-            <span class="rail-node is-active"><span>01</span></span>
-            <span class="rail-node is-upcoming"><span>02</span></span>
-            <span class="rail-node is-upcoming"><span>03</span></span>
-            <span class="rail-node is-upcoming"><span>…</span></span>
-          </div>
+        <nav class="checkpoint-index" data-i18n-aria="checkpointIndex" aria-label="Prehľad checkpointov">
+          <ol id="checkpoint-index" role="list"></ol>
+        </nav>
+        <ol class="checkpoint-stack" id="checkpoint-list" role="list"></ol>
+        <noscript><p>Na prezeranie checkpointov a projektov zapni JavaScript.</p></noscript>
 
-          <div class="checkpoint-stack">
-            <article class="checkpoint checkpoint-current" id="checkpoint-01">
-              <div class="checkpoint-marker">
-                <span class="marker-label" data-i18n="currentLabel">Aktuálne</span>
-                <span class="marker-number">01</span>
-              </div>
-              <div class="checkpoint-content">
-                <p class="checkpoint-kicker" data-i18n="checkpointKicker">Checkpoint 1 · rýchly Godot baseline</p>
-                <h3 data-i18n="checkpointTitle">Godot základy a prvá dokončená slučka</h3>
-                <p class="checkpoint-description" data-i18n="checkpointDescription">Rýchlo si overíš, čo už poznáš zo scén, node-ov a editora. Potom si vyberieš malú hru, na ktorej si precvičíš vstup, signály, kolízie a kompletný herný loop.</p>
-                <div class="checkpoint-bottom">
-                  <div class="concept-list" role="list" data-i18n-aria="conceptListLabel" aria-label="Koncepty v tomto checkpointe">
-                    <span role="listitem" data-i18n="conceptScenes">scény a node-y</span>
-                    <span role="listitem" data-i18n="conceptInput">vstup a signály</span>
-                    <span role="listitem" data-i18n="conceptLoop">herná slučka</span>
-                  </div>
-                  <a class="checkpoint-link" href="#checkpoint-01">
-                    <span data-i18n="viewCheckpoint">Pozrieť checkpoint</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-
-            <div class="upcoming-note">
-              <span class="upcoming-pin" aria-hidden="true"></span>
-              <p data-i18n="upcomingText">Ďalšie checkpointy rozšíria tvoju výbavu o pohyb, svety, súboje, herné systémy a vyladenie hier.</p>
-            </div>
-          </div>
-        </div>
+        <aside class="roadmap-detours" aria-labelledby="detour-title">
+          <h3 id="detour-title" data-i18n="detourTitle">Voliteľné odbočky</h3>
+          <p data-i18n="detourText">Podľa projektu môžeš neskôr preskúmať procedurálne generovanie a navigáciu, pokročilé súboje a AnimationTree, shadery a 2D osvetlenie, tvorbu obsahu a editorových nástrojov, lokalizáciu, prístupnosť, profilovanie, multiplayer, migráciu uložených dát alebo publikovanie.</p>
+        </aside>
       </section>
     </main>
+
+    <template id="checkpoint-template">
+      <li>
+        <article class="checkpoint" tabindex="-1">
+          <div class="checkpoint-marker">
+            <span class="marker-number" aria-hidden="true"></span>
+            <span class="marker-label" hidden></span>
+          </div>
+          <div class="checkpoint-content">
+            <h3></h3>
+            <p class="checkpoint-description"></p>
+            <ul class="concept-list" role="list"></ul>
+            <p class="checkpoint-patterns"><strong></strong> <span></span></p>
+            <details class="checkpoint-projects">
+              <summary></summary>
+              <ul class="project-list" role="list"></ul>
+            </details>
+          </div>
+        </article>
+      </li>
+    </template>
+
+    <template id="project-template">
+      <li class="project-pitch">
+        <h4></h4>
+        <p class="project-meta"><span class="project-genre"></span> <span aria-hidden="true">·</span> <span class="project-platform"></span></p>
+        <p class="project-loop"></p>
+      </li>
+    </template>
 
     <footer class="site-footer">
       <p data-i18n="footerLine">Vytvorené pre zvedavých tvorcov hier. Malé kroky, hotové hry.</p>

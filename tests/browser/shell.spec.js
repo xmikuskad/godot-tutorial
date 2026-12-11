@@ -71,7 +71,9 @@ for (const viewport of [{ width: 320, height: 740 }, { width: 1440, height: 900 
     const nav = page.getByRole("navigation", { name: "Hlavná navigácia" });
     await nav.getByRole("link", { name: "Roadmapa" }).click();
     await expect(page).toHaveURL(/#roadmap$/);
-    await expect(page.getByRole("region", { name: "Roadmapa", exact: true }).getByText("Aktuálne", { exact: true })).toBeVisible();
+    const current = page.getByRole("region", { name: "Roadmapa", exact: true })
+      .getByText("Aktuálne", { exact: true }).filter({ visible: true });
+    await expect(current).toHaveCount(1);
     await expect(page.getByRole("button", { name: "EN" })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
   });

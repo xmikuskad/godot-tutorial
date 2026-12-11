@@ -1,3 +1,5 @@
+import { mountRoadmap } from "./roadmap.js";
+
 const translations = {
   sk: {
     skip: "Preskočiť na obsah",
@@ -17,17 +19,14 @@ const translations = {
     routeStart: "Godot základy",
     routeNext: "ďalšie checkpointy",
     pathEyebrow: "Mapa učenia",
-    pathTitle: "Začni tu",
-    pathNote: "Odporúčané poradie, otvorená cesta.",
+    pathTitle: "Osem checkpointov",
+    pathNote: "Odporúčané poradie. Každý checkpoint si môžeš prezrieť hneď.",
+    checkpointIndex: "Prehľad checkpointov",
     currentLabel: "Aktuálne",
-    checkpointKicker: "Checkpoint 1 · rýchly Godot baseline",
-    checkpointTitle: "Godot základy a prvá dokončená slučka",
-    checkpointDescription: "Rýchlo si overíš, čo už poznáš zo scén, node-ov a editora. Potom si vyberieš malú hru, na ktorej si precvičíš vstup, signály, kolízie a kompletný herný loop.",
-    conceptScenes: "scény a node-y",
-    conceptInput: "vstup a signály",
-    conceptLoop: "herná slučka",
-    viewCheckpoint: "Pozrieť checkpoint",
-    upcomingText: "Ďalšie checkpointy rozšíria tvoju výbavu o pohyb, svety, súboje, herné systémy a vyladenie hier.",
+    patternsLabel: "Vzory a prístupy",
+    projectOptions: "Tri námety na hru",
+    detourTitle: "Voliteľné odbočky",
+    detourText: "Podľa projektu môžeš neskôr preskúmať procedurálne generovanie a navigáciu, pokročilé súboje a AnimationTree, shadery a 2D osvetlenie, tvorbu obsahu a editorových nástrojov, lokalizáciu, prístupnosť, profilovanie, multiplayer, migráciu uložených dát alebo publikovanie.",
     footerLine: "Vytvorené pre zvedavých tvorcov hier. Malé kroky, hotové hry.",
     backToTop: "Späť na začiatok",
     pageTitle: "Godot Fieldnotes — 2D vývoj hier, checkpoint po checkpointe",
@@ -51,17 +50,14 @@ const translations = {
     routeStart: "Godot basics",
     routeNext: "more checkpoints",
     pathEyebrow: "Learning map",
-    pathTitle: "Start here",
-    pathNote: "A suggested order. The whole path stays open.",
+    pathTitle: "Eight checkpoints",
+    pathNote: "Follow the suggested order or browse any checkpoint now.",
+    checkpointIndex: "Checkpoint index",
     currentLabel: "Current",
-    checkpointKicker: "Checkpoint 1 · quick Godot baseline",
-    checkpointTitle: "Godot basics and your first complete loop",
-    checkpointDescription: "Quickly check what you already know about scenes, nodes, and the editor. Then choose a small game to practise input, signals, collisions, and a complete gameplay loop.",
-    conceptScenes: "scenes and nodes",
-    conceptInput: "input and signals",
-    conceptLoop: "gameplay loop",
-    viewCheckpoint: "View checkpoint",
-    upcomingText: "Later checkpoints add movement, worlds, combat, game systems, and the craft of polishing a game.",
+    patternsLabel: "Patterns and approaches",
+    projectOptions: "Three game ideas",
+    detourTitle: "Optional detours",
+    detourText: "Explore procedural generation and navigation, advanced combat and AnimationTree, shaders and 2D lighting, content pipelines and editor tools, localization, accessibility, profiling, multiplayer, save migration, or publishing when your project calls for it.",
     footerLine: "Made for curious game makers. Small steps, finished games.",
     backToTop: "Back to top",
     pageTitle: "Godot Fieldnotes — 2D game development, one checkpoint at a time",
@@ -74,6 +70,7 @@ const translatableNodes = document.querySelectorAll("[data-i18n]");
 const translatableLabels = document.querySelectorAll("[data-i18n-aria]");
 const descriptionMeta = document.querySelector('meta[name="description"]');
 const languageStorageKey = "godot-fieldnotes-language";
+const localizeRoadmap = mountRoadmap();
 
 function setLanguage(locale) {
   const language = Object.hasOwn(translations, locale) ? locale : "sk";
@@ -93,6 +90,7 @@ function setLanguage(locale) {
 
   document.title = translations[language].pageTitle;
   descriptionMeta.content = translations[language].pageDescription;
+  localizeRoadmap(language, translations[language]);
 
   for (const button of languageButtons) {
     const selected = button.dataset.locale === language;
