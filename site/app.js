@@ -73,9 +73,10 @@ const languageButtons = document.querySelectorAll("[data-locale]");
 const translatableNodes = document.querySelectorAll("[data-i18n]");
 const translatableLabels = document.querySelectorAll("[data-i18n-aria]");
 const descriptionMeta = document.querySelector('meta[name="description"]');
+const languageStorageKey = "godot-fieldnotes-language";
 
 function setLanguage(locale) {
-  const language = translations[locale] ? locale : "sk";
+  const language = Object.hasOwn(translations, locale) ? locale : "sk";
   document.documentElement.lang = language;
 
   for (const node of translatableNodes) {
@@ -98,13 +99,25 @@ function setLanguage(locale) {
     button.classList.toggle("is-selected", selected);
     button.setAttribute("aria-pressed", String(selected));
   }
-
-  localStorage.setItem("godot-fieldnotes-language", language);
 }
 
 for (const button of languageButtons) {
-  button.addEventListener("click", () => setLanguage(button.dataset.locale));
+  button.addEventListener("click", () => {
+    setLanguage(button.dataset.locale);
+    try {
+      localStorage.setItem(languageStorageKey, button.dataset.locale);
+    } catch {
+      // The language switch still works without browser storage.
+    }
+  });
 }
 
-const savedLanguage = localStorage.getItem("godot-fieldnotes-language");
-setLanguage(savedLanguage || "sk");
+function readSavedLanguage() {
+  try {
+    return localStorage.getItem(languageStorageKey);
+  } catch {
+    return null;
+  }
+}
+
+setLanguage(readSavedLanguage());

@@ -14,3 +14,7 @@ Start with [SPEC.md](SPEC.md) when planning or changing the product, its curricu
 | Creating or updating GitHub issues | [issue-tracker.md](../agents/issue-tracker.md) |
 
 Keep this index current when adding a document, and prefer linking to a focused file over asking every agent to read the entire research set.
+
+## Website tests
+
+From the repository root with Node.js 24 installed, run `npm ci`, `npx playwright install --only-shell chromium`, and `npm test`. On Linux, add `--with-deps` to the browser install command if system dependencies are missing. The tests serve `site/` under the same base path as GitHub Pages. The Pages workflow runs them before deploying.
