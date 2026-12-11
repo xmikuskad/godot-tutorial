@@ -467,6 +467,7 @@ h3 {
 .checkpoint-patterns strong { margin-right: 0.35rem; color: var(--ink); }
 
 .checkpoint-projects,
+.checkpoint-explainers,
 .checkpoint-confidence { border-top: 1px solid var(--line); }
 .checkpoint-projects summary,
 .checkpoint-confidence summary {
@@ -477,6 +478,18 @@ h3 {
 }
 
 .checkpoint-projects[open] { padding-bottom: 0.75rem; }
+.checkpoint-explainers summary { padding: 0.6rem 0; color: var(--muted); font-weight: 680; cursor: pointer; }
+.checkpoint-explainers[open] { padding-bottom: 0.75rem; }
+.explainer-notes { display: grid; gap: 0.65rem; }
+.explainer-note { border-left: 2px solid var(--line-strong); padding: 0.55rem 0.8rem; background: var(--paper); }
+.explainer-kind { margin: 0; color: var(--muted); font-size: 0.74rem; }
+.explainer-note h4 { margin: 0 0 0.3rem; font: 600 1.15rem/1.2 var(--display); }
+.explainer-purpose { max-width: 70ch; margin: 0 0 0.55rem; font-size: 0.88rem; }
+.explainer-note ul { display: grid; gap: 0.45rem; margin: 0; padding-left: 1.1rem; }
+.explainer-note li { color: var(--muted); font-size: 0.83rem; }
+.explainer-note li a { display: block; color: var(--blue-deep); font-weight: 680; text-underline-offset: 0.15em; }
+.explainer-help { margin: 0.65rem 0 0; color: var(--muted); font-size: 0.83rem; }
+
 .checkpoint-confidence p { margin-bottom: 0.4rem; color: var(--muted); font-size: 0.86rem; }
 .checkpoint-confidence ul { margin: 0 0 0.6rem; padding: 0; list-style: none; }
 .checkpoint-confidence label,

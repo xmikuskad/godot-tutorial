@@ -12,6 +12,7 @@ Start with [SPEC.md](SPEC.md) when planning or changing the product, its curricu
 | Importing and exporting progress | [progress.js](../../site/progress.js) for the versioned format and [progress-transfer.js](../../site/progress-transfer.js) for file handling |
 | Course analysis and learning order | [course-landscape.md](research/course-landscape.md) |
 | Godot concepts, mechanics, and patterns | [godot-2d-concepts.md](research/godot-2d-concepts.md) |
+| Optional concept and pattern explainers on the website | [explainer-content.js](../../site/explainer-content.js), [godot-2d-concepts.md](research/godot-2d-concepts.md) |
 | Windows/Android export, publishing, assets, and storage constraints | [platforms-assets-publishing.md](research/platforms-assets-publishing.md) |
 | Preparing one selected game project | The relevant checkpoint in [ROADMAP.md](ROADMAP.md); a detailed project brief will be added when that checkpoint is selected |
 | Creating or updating GitHub issues | [issue-tracker.md](../agents/issue-tracker.md) |

@@ -1,4 +1,5 @@
 import { checkpoints } from "./curriculum.js";
+import { mountExplainers } from "./explainers.js";
 import { progressStorageKey, readProgress, saveProgress } from "./progress.js";
 import { mountProgressTransfer } from "./progress-transfer.js";
 
@@ -174,6 +175,8 @@ export function mountRoadmap() {
     routePoint.className = "route-point";
     route.append(routePoint);
     const details = row.querySelector(".checkpoint-projects");
+    const localizeExplainers = mountExplainers(row.querySelector(".checkpoint-explainers"), checkpoint, localize,
+      () => { details.open = true; });
     link.addEventListener("click", () => { details.open = true; });
     index.append(indexRow);
     list.append(row);
@@ -190,6 +193,7 @@ export function mountRoadmap() {
       projectList.setAttribute("aria-label", copy.projectOptions);
       patternLabel.textContent = copy.patternsLabel;
       summary.textContent = copy.projectOptions;
+      localizeExplainers(copy);
       confidenceSummary.textContent = copy.confidenceSummary;
       confidenceNote.textContent = copy.confidenceNote;
       completionText.textContent = copy.completionToggle;
