@@ -1,4 +1,5 @@
 import { mountRoadmap } from "./roadmap.js";
+import { mountPublishingGuides } from "./publishing.js";
 
 const translations = {
   sk: {
@@ -59,6 +60,9 @@ const translations = {
     explainerKinds: { concept: "Koncept", pattern: "Vzor" },
     detourTitle: "Voliteľné odbočky",
     detourText: "Podľa projektu môžeš neskôr preskúmať procedurálne generovanie a navigáciu, pokročilé súboje a AnimationTree, shadery a 2D osvetlenie, tvorbu obsahu a editorových nástrojov, lokalizáciu, prístupnosť, profilovanie, multiplayer, migráciu uložených dát alebo publikovanie.",
+    publishingTitle: "Voliteľné návody na vydanie",
+    publishingOptional: "Vydanie hry je voliteľné. Na dokončenie checkpointu stačí otestovaný export.",
+    publishingDate: "Požiadavky boli overené 11. decembra 2026. Pred vydaním si skontroluj aktuálne pravidlá v prepojenej oficiálnej dokumentácii.",
     footerLine: "Vytvorené pre zvedavých tvorcov hier. Malé kroky, hotové hry.",
     backToTop: "Späť na začiatok",
     pageTitle: "Godot Fieldnotes — 2D vývoj hier, checkpoint po checkpointe",
@@ -122,6 +126,9 @@ const translations = {
     explainerKinds: { concept: "Concept", pattern: "Pattern" },
     detourTitle: "Optional detours",
     detourText: "Explore procedural generation and navigation, advanced combat and AnimationTree, shaders and 2D lighting, content pipelines and editor tools, localization, accessibility, profiling, multiplayer, save migration, or publishing when your project calls for it.",
+    publishingTitle: "Optional publishing guides",
+    publishingOptional: "Publishing is optional. A tested export is enough to complete a checkpoint.",
+    publishingDate: "Requirements checked on 11 December 2026. Recheck the linked official documentation before publishing.",
     footerLine: "Made for curious game makers. Small steps, finished games.",
     backToTop: "Back to top",
     pageTitle: "Godot Fieldnotes — 2D game development, one checkpoint at a time",
@@ -135,6 +142,7 @@ const translatableLabels = document.querySelectorAll("[data-i18n-aria]");
 const descriptionMeta = document.querySelector('meta[name="description"]');
 const languageStorageKey = "godot-fieldnotes-language";
 const localizeRoadmap = mountRoadmap();
+const localizePublishing = mountPublishingGuides();
 
 function setLanguage(locale) {
   const language = Object.hasOwn(translations, locale) ? locale : "sk";
@@ -155,6 +163,7 @@ function setLanguage(locale) {
   document.title = translations[language].pageTitle;
   descriptionMeta.content = translations[language].pageDescription;
   localizeRoadmap(language, translations[language]);
+  localizePublishing(language);
 
   for (const button of languageButtons) {
     const selected = button.dataset.locale === language;

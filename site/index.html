@@ -111,6 +111,13 @@
           <p data-i18n="detourText">Podľa projektu môžeš neskôr preskúmať procedurálne generovanie a navigáciu, pokročilé súboje a AnimationTree, shadery a 2D osvetlenie, tvorbu obsahu a editorových nástrojov, lokalizáciu, prístupnosť, profilovanie, multiplayer, migráciu uložených dát alebo publikovanie.</p>
         </aside>
       </section>
+
+      <section class="publishing" id="publishing" aria-labelledby="publishing-title">
+        <h2 id="publishing-title" data-i18n="publishingTitle">Voliteľné návody na vydanie</h2>
+        <p data-i18n="publishingOptional">Vydanie hry je voliteľné. Na dokončenie checkpointu stačí otestovaný export.</p>
+        <div id="publishing-guides"></div>
+        <p class="publishing-date" data-i18n="publishingDate">Požiadavky boli overené 11. decembra 2026. Pred vydaním si skontroluj aktuálne pravidlá v prepojenej oficiálnej dokumentácii.</p>
+      </section>
     </main>
 
     <template id="checkpoint-template">
@@ -146,6 +153,13 @@
           </div>
         </article>
       </li>
+    </template>
+
+    <template id="publishing-guide-template">
+      <details class="publishing-guide">
+        <summary></summary>
+        <ol class="publishing-steps"></ol>
+      </details>
     </template>
 
     <template id="explainer-template">

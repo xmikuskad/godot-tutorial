@@ -124,6 +124,13 @@ export function mountRoadmap() {
     localize(row.querySelector(".checkpoint-description"), checkpoint.goal);
     localize(row.querySelector(".checkpoint-patterns span"), checkpoint.patterns);
     row.querySelector(".marker-number").textContent = number;
+    if (checkpoint.id === "checkpoint-07") {
+      const publishingLink = document.createElement("a");
+      publishingLink.className = "checkpoint-publishing";
+      publishingLink.href = "#publishing";
+      row.querySelector(".checkpoint-content").append(publishingLink);
+      updateText.push((_language, copy) => { publishingLink.textContent = copy.publishingTitle; });
+    }
 
     const conceptList = row.querySelector(".concept-list");
     const confidence = row.querySelector(".checkpoint-confidence");

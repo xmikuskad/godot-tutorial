@@ -554,6 +554,32 @@ h3 {
 
 .roadmap-detours p { max-width: 72ch; }
 
+.checkpoint-publishing {
+  display: inline-block;
+  margin-top: 0.35rem;
+  color: var(--blue-deep);
+  font-size: 0.86rem;
+  text-underline-offset: 0.16em;
+}
+
+.publishing {
+  border-top: 1px solid var(--line);
+  padding: clamp(2rem, 5vw, 3.4rem) 0;
+}
+
+.publishing > p { max-width: 72ch; margin: 0.65rem 0 1.15rem; color: var(--muted); }
+.publishing-guide { border-bottom: 1px solid var(--line); background: var(--paper-bright); }
+.publishing-guide:first-child { border-top: 1px solid var(--line); }
+.publishing-guide summary { padding: 0.85rem 1rem; color: var(--blue-deep); font-weight: 720; cursor: pointer; }
+.publishing-steps { max-width: 79ch; margin: 0; padding: 0.5rem 1.2rem 1.1rem 2.65rem; }
+.publishing-steps > li { margin-bottom: 0.9rem; }
+.publishing-steps > li:last-child { margin-bottom: 0; }
+.publishing-steps h3 { margin-bottom: 0.25rem; font-size: 1.34rem; }
+.publishing-steps p { margin-bottom: 0.35rem; font-size: 0.91rem; }
+.publishing-references { padding-left: 1.1rem; color: var(--blue-deep); font-size: 0.81rem; }
+.publishing-references a { text-underline-offset: 0.15em; }
+.publishing .publishing-date { margin-bottom: 0; font-size: 0.82rem; }
+
 .site-footer {
   min-height: 78px;
   display: flex;
