@@ -91,6 +91,16 @@
               <ul id="confident-overview" hidden></ul>
             </details>
             <p id="progress-storage-warning" data-i18n="progressStorageWarning" role="status" hidden>Prehliadač progres neuložil. Zmeny zostanú len na tejto karte.</p>
+            <section class="progress-backup" aria-labelledby="progress-backup-title">
+              <h4 id="progress-backup-title" data-i18n="backupTitle">Záloha progresu</h4>
+              <p data-i18n="backupNote">Import nahradí aktuálny progres. Ak si ho chceš ponechať, najprv ho exportuj.</p>
+              <div class="progress-backup-buttons">
+                <button type="button" id="progress-export" data-i18n="backupExport">Exportovať progres</button>
+                <button type="button" id="progress-import" data-i18n="backupImport">Importovať progres</button>
+              </div>
+              <input type="file" id="progress-file" accept=".json,application/json" hidden>
+              <p id="progress-transfer-status" role="status" aria-atomic="true"></p>
+            </section>
           </aside>
           <ol class="checkpoint-stack" id="checkpoint-list" role="list"></ol>
         </div>

@@ -351,6 +351,25 @@ h2 {
 .progress-finished { color: var(--blue-deep); font-weight: 680; }
 #progress-storage-warning { margin: 0.55rem 0 0; padding: 0.55rem; background: #f7ebd8; }
 
+.progress-backup { margin-top: 0.65rem; padding-top: 0.8rem; border-top: 1px solid var(--line); }
+.progress-backup h4 { margin: 0 0 0.35rem; }
+.progress-backup p { color: var(--muted); }
+.progress-backup-buttons { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.progress-backup-buttons button {
+  min-height: 36px;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--blue-deep);
+  font: inherit;
+  font-weight: 680;
+  cursor: pointer;
+}
+.progress-backup-buttons button:hover { border-color: var(--blue-deep); }
+#progress-transfer-status { margin: 0.55rem 0 0; }
+#progress-transfer-status:empty { margin: 0; }
+
 .checkpoint-stack {
   grid-area: cards;
   display: grid;

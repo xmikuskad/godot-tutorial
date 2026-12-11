@@ -1,5 +1,6 @@
 import { checkpoints } from "./curriculum.js";
 import { progressStorageKey, readProgress, saveProgress } from "./progress.js";
+import { mountProgressTransfer } from "./progress-transfer.js";
 
 const conceptsById = new Map(checkpoints.flatMap(({ concepts }) => concepts.map(({ id, label }) => [id, label])));
 
@@ -82,6 +83,22 @@ export function mountRoadmap() {
     unsavedProgress = !storageReadable || !saveProgress(progress);
     renderProgress();
   }
+
+  const localizeProgressTransfer = mountProgressTransfer({
+    getProgress() {
+      if (storageReadable && !unsavedProgress) refreshStoredProgress();
+      renderProgress();
+      return progress;
+    },
+    restoreProgress(next) {
+      if (!readProgress().available || !saveProgress(next)) return false;
+      progress = next;
+      storageReadable = true;
+      unsavedProgress = false;
+      renderProgress();
+      return true;
+    },
+  });
 
   window.addEventListener("storage", (event) => {
     if (!storageReadable || unsavedProgress || (event.key !== progressStorageKey && event.key !== null)) return;
@@ -219,5 +236,6 @@ export function mountRoadmap() {
     copy = translations;
     for (const update of updateText) update(language, translations);
     renderProgress();
+    localizeProgressTransfer(translations.backupMessages);
   };
 }
