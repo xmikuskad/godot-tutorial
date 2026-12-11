@@ -56,6 +56,22 @@ test("switches languages when the browser blocks local storage", async ({ page }
   expect(pageErrors).toEqual([]);
 });
 
+for (const width of [320, 390, 768, 820, 1024, 1265, 1440]) {
+  test(`the headline fits both languages at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 714 });
+    await page.goto("./");
+    for (const language of ["SK", "EN"]) {
+      await page.getByRole("button", { name: language, exact: true }).click();
+      const heading = page.getByRole("heading", { level: 1 });
+      const lines = await heading.evaluate((element) =>
+        Math.round(element.getBoundingClientRect().height / parseFloat(getComputedStyle(element).lineHeight)));
+      expect(lines).toBeGreaterThanOrEqual(2);
+      expect(lines).toBeLessThanOrEqual(width < 760 ? 3 : 2);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    }
+  });
+}
+
 for (const viewport of [{ width: 320, height: 740 }, { width: 1440, height: 900 }]) {
   test(`navigation and the current checkpoint fit on a ${viewport.width}px screen`, async ({ page }) => {
     await page.setViewportSize(viewport);

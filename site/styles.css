@@ -158,7 +158,7 @@ main {
   border-bottom: 1px solid var(--line);
 }
 
-.intro-copy { max-width: 650px; }
+.intro-copy { max-width: 650px; container-type: inline-size; }
 
 .eyebrow {
   margin: 0 0 0.9rem;
@@ -177,11 +177,13 @@ h1, h2, h3 {
 }
 
 h1 {
-  max-width: 12ch;
+  text-wrap: balance;
   margin-bottom: 1.1rem;
-  font-size: clamp(2.7rem, 5vw, 4.55rem);
+  font-size: clamp(2rem, 10.5cqi, 4.55rem);
   line-height: 1.02;
 }
+
+h1:lang(en) { font-size: clamp(2rem, 8.7cqi, 3.6rem); }
 
 .intro-text {
   max-width: 54ch;
@@ -614,7 +616,6 @@ h3 {
   main { width: min(var(--content-width), calc(100% - 2rem)); }
   .intro { min-height: auto; grid-template-columns: 1fr; gap: 2rem; padding: 3.4rem 0 3rem; }
   .intro-copy { max-width: 580px; }
-  h1 { font-size: clamp(2.7rem, 11vw, 4.1rem); }
   .route-preview { max-width: none; justify-self: stretch; transform: none; }
   .roadmap-layout { padding: 2.8rem 0 3.6rem; }
   .roadmap-heading { align-items: flex-start; flex-direction: column; gap: 0.55rem; }
