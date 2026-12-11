@@ -26,7 +26,7 @@
 
       <nav class="main-nav" data-i18n-aria="mainNavLabel" aria-label="Hlavná navigácia">
         <a href="#roadmap" data-i18n="navRoadmap">Roadmapa</a>
-        <a href="#checkpoint-01" data-i18n="navCheckpoint">Aktuálny checkpoint</a>
+        <a href="#checkpoint-01" id="current-checkpoint-link" data-i18n="navCheckpoint">Aktuálny checkpoint</a>
       </nav>
 
       <div class="language-switch" role="group" data-i18n-aria="languageLabel" aria-label="Jazyk stránky">
@@ -41,8 +41,8 @@
           <p class="eyebrow" data-i18n="eyebrow">Tvoja praktická cesta cez 2D game dev</p>
           <h1 id="page-title" data-i18n="heroTitle">Jedna hra naraz.<br>Vždy o kúsok ďalej.</h1>
           <p class="intro-text" data-i18n="heroText">Uč sa Godot cez malé hry, ktoré sa dajú dokončiť. Každý checkpoint pridá nový nástroj do tvojej výbavy.</p>
-          <a class="text-link" href="#checkpoint-01">
-            <span data-i18n="startLink">Začať prvým checkpointom</span>
+          <a class="text-link" href="#checkpoint-01" id="roadmap-start-link">
+            <span>Začať prvým checkpointom</span>
             <span class="link-mark" aria-hidden="true">↘</span>
           </a>
         </div>
@@ -53,16 +53,12 @@
             <span class="route-caption-line" aria-hidden="true"></span>
             <span data-i18n="routePace">vlastným tempom</span>
           </div>
-          <div class="route-sample">
-            <span class="route-line" aria-hidden="true"></span>
-            <span class="route-point route-point-current" aria-hidden="true"><span>1</span></span>
-            <span class="route-point route-point-next" aria-hidden="true"><span>2</span></span>
-            <span class="route-point route-point-last" aria-hidden="true"><span>…</span></span>
-            <span class="route-point" aria-hidden="true"><span>8</span></span>
+          <div class="route-sample" id="route-sample" aria-hidden="true">
+            <span class="route-line"></span>
           </div>
           <div class="route-caption route-caption-bottom">
             <span data-i18n="routeStart">Godot základy</span>
-            <span data-i18n="routeNext">ďalšie checkpointy</span>
+            <span data-i18n="routeNext">Hotová hra</span>
           </div>
         </div>
       </section>
@@ -79,7 +75,25 @@
         <nav class="checkpoint-index" data-i18n-aria="checkpointIndex" aria-label="Prehľad checkpointov">
           <ol id="checkpoint-index" role="list"></ol>
         </nav>
-        <ol class="checkpoint-stack" id="checkpoint-list" role="list"></ol>
+        <div class="roadmap-body">
+          <aside class="progress-overview" aria-labelledby="progress-title">
+            <h3 id="progress-title" data-i18n="progressTitle">Prehľad progresu</h3>
+            <p id="progress-count" role="status"></p>
+            <p class="progress-finished" id="progress-finished" data-i18n="allCheckpointsComplete" hidden>Celá cesta je dokončená.</p>
+            <details open>
+              <summary data-i18n="practicedLabel">Precvičené</summary>
+              <p id="practiced-empty" data-i18n="practicedEmpty">Zatiaľ nemáš precvičené žiadne koncepty.</p>
+              <ul id="practiced-overview" hidden></ul>
+            </details>
+            <details open>
+              <summary data-i18n="confidentLabel">Zvládam</summary>
+              <p id="confident-empty" data-i18n="confidentEmpty">Zatiaľ si žiaden koncept neoznačil ako zvládnutý.</p>
+              <ul id="confident-overview" hidden></ul>
+            </details>
+            <p id="progress-storage-warning" data-i18n="progressStorageWarning" role="status" hidden>Prehliadač progres neuložil. Zmeny zostanú len na tejto karte.</p>
+          </aside>
+          <ol class="checkpoint-stack" id="checkpoint-list" role="list"></ol>
+        </div>
         <noscript><p>Na prezeranie checkpointov a projektov zapni JavaScript.</p></noscript>
 
         <aside class="roadmap-detours" aria-labelledby="detour-title">
@@ -105,6 +119,15 @@
               <summary></summary>
               <ul class="project-list" role="list"></ul>
             </details>
+            <details class="checkpoint-confidence">
+              <summary></summary>
+              <p></p>
+              <ul></ul>
+            </details>
+            <label class="checkpoint-toggle">
+              <input type="checkbox" autocomplete="off">
+              <span></span>
+            </label>
           </div>
         </article>
       </li>

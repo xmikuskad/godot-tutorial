@@ -8,6 +8,7 @@ Start with [SPEC.md](SPEC.md) when planning or changing the product, its curricu
 | Website shell and language switcher | [site/index.html](../../site/index.html), then its adjacent stylesheet or script only when needed |
 | Curriculum or checkpoint sequencing | [ROADMAP.md](ROADMAP.md) |
 | Checkpoint and project pitch copy on the website | [ROADMAP.md](ROADMAP.md), [curriculum.js](../../site/curriculum.js) |
+| Checkpoint and concept progress | [CONTEXT.md](../../CONTEXT.md), [progress.js](../../site/progress.js), [roadmap.js](../../site/roadmap.js) |
 | Course analysis and learning order | [course-landscape.md](research/course-landscape.md) |
 | Godot concepts, mechanics, and patterns | [godot-2d-concepts.md](research/godot-2d-concepts.md) |
 | Windows/Android export, publishing, assets, and storage constraints | [platforms-assets-publishing.md](research/platforms-assets-publishing.md) |
