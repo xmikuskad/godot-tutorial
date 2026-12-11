@@ -1,0 +1,16 @@
+# Learning roadmap documents
+
+Start with [SPEC.md](SPEC.md) when planning or changing the product, its curriculum, or learning experience. Use the routes below to load only material needed for the current task.
+
+| Task | Read |
+| --- | --- |
+| Product scope, learner needs, or acceptance criteria | [SPEC.md](SPEC.md) |
+| Website shell and language switcher | [site/index.html](../../site/index.html), then its adjacent stylesheet or script only when needed |
+| Curriculum or checkpoint sequencing | [ROADMAP.md](ROADMAP.md) |
+| Course analysis and learning order | [course-landscape.md](research/course-landscape.md) |
+| Godot concepts, mechanics, and patterns | [godot-2d-concepts.md](research/godot-2d-concepts.md) |
+| Windows/Android export, publishing, assets, and storage constraints | [platforms-assets-publishing.md](research/platforms-assets-publishing.md) |
+| Preparing one selected game project | The relevant checkpoint in [ROADMAP.md](ROADMAP.md); a detailed project brief will be added when that checkpoint is selected |
+| Creating or updating GitHub issues | [issue-tracker.md](../agents/issue-tracker.md) |
+
+Keep this index current when adding a document, and prefer linking to a focused file over asking every agent to read the entire research set.
