@@ -14,7 +14,7 @@ Each checkpoint offers three pitches with distinct genres and core loops. The le
 - **One-room precision platformer** — Windows; jump, collect, reach an exit, and restart quickly (platformer).
 - **Push-block vault** — Windows; move crates and unlock a short sequence of puzzle rooms (grid puzzle).
 
-The first project is also a short baseline check. Use its result to tune explanations and avoid retreading familiar basics.
+Compare the [three overview briefs](../../site/briefs.js) and ask for the learner's preferred order before starting implementation. Prepare assets for each game only when work on it begins. The first project is also a short baseline check. Use its result to tune explanations and avoid retreading familiar basics.
 
 ### 2. Movement, physics, input, and game feel
 

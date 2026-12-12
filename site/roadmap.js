@@ -1,4 +1,5 @@
 import { checkpoints } from "./curriculum.js";
+import { mountBrief } from "./briefs.js";
 import { mountExplainers } from "./explainers.js";
 import { progressStorageKey, readProgress, saveProgress } from "./progress.js";
 import { mountProgressTransfer } from "./progress-transfer.js";
@@ -164,6 +165,7 @@ export function mountRoadmap() {
       localize(pitch.querySelector(".project-genre"), project.genre);
       localize(pitch.querySelector(".project-loop"), project.loop);
       pitch.querySelector(".project-platform").textContent = project.platform;
+      mountBrief(pitch, localize);
       projectList.append(pitch);
     }
 
@@ -182,6 +184,15 @@ export function mountRoadmap() {
     routePoint.className = "route-point";
     route.append(routePoint);
     const details = row.querySelector(".checkpoint-projects");
+    if (projectList.querySelector(".project-brief")) {
+      const help = document.createElement("p");
+      help.className = "explainer-help";
+      localize(help, {
+        en: "Compare the three plans, then give your preferred order. If you get stuck while building, ask for a hint first, then a GDScript example if needed.",
+        sk: "Porovnaj tri plány a povedz, v akom poradí chceš hry vytvoriť. Ak pri tvorbe uviazneš, vypýtaj si najprv radu a podľa potreby aj príklad v GDScripte.",
+      });
+      details.append(help);
+    }
     const localizeExplainers = mountExplainers(row.querySelector(".checkpoint-explainers"), checkpoint, localize,
       () => { details.open = true; });
     link.addEventListener("click", () => { details.open = true; });
