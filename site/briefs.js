@@ -16,8 +16,8 @@ const briefs = {
       sk: "Načrtni jednu arénu s jedným typom nepriateľa. Každý predmet pridá bod. Jeden zásah ukončí pokus. Najlepšie skóre si hra pamätá do vypnutia.",
     },
     assets: {
-      en: "Look for three distinct silhouettes for the player, enemy and pickup.",
-      sk: "Vyber tri ľahko rozlíšiteľné siluety pre hráča, nepriateľa a zberateľný predmet.",
+      en: "Use the arrow for the player, spiked eye for enemies and diamond for pickups.",
+      sk: "Hráča znázorni šípkou, nepriateľov okom s ostňami a predmety kosoštvorcom.",
     },
     build: {
       en: "Map movement to input actions. Let the arena spawn enemy scenes at shorter intervals. Use overlap signals to update the HUD or end the run.",
@@ -105,7 +105,15 @@ export function mountBrief(pitch, localize) {
     localize(term, label);
     localize(description, brief[key]);
     steps.append(term, description);
-    if (key === "assets") {
+    if (key === "assets" && pitch.id === "score-attack-arena") {
+      const source = document.createElement("dd");
+      const link = document.createElement("a");
+      link.href = "./arena.zip";
+      link.download = "arena.zip";
+      localize(link, { en: "Arena assets and credits (ZIP)", sk: "Podklady pre arénu a ich pôvod (ZIP)" });
+      source.append(link);
+      steps.append(source);
+    } else if (key === "assets") {
       const source = document.createElement("dd");
       const link = document.createElement("a");
       link.href = artwork.url;

@@ -1,3 +1,4 @@
+import { mountArenaGuide } from "./arena-guide.js";
 import { checkpoints } from "./curriculum.js";
 import { mountBrief } from "./briefs.js";
 import { mountExplainers } from "./explainers.js";
@@ -184,15 +185,7 @@ export function mountRoadmap() {
     routePoint.className = "route-point";
     route.append(routePoint);
     const details = row.querySelector(".checkpoint-projects");
-    if (projectList.querySelector(".project-brief")) {
-      const help = document.createElement("p");
-      help.className = "explainer-help";
-      localize(help, {
-        en: "Compare the three plans, then give your preferred order. If you get stuck while building, ask for a hint first, then a GDScript example if needed.",
-        sk: "Porovnaj tri plány a povedz, v akom poradí chceš hry vytvoriť. Ak pri tvorbe uviazneš, vypýtaj si najprv radu a podľa potreby aj príklad v GDScripte.",
-      });
-      details.append(help);
-    }
+    if (projectList.querySelector("#score-attack-arena")) mountArenaGuide(projectList, localize);
     const localizeExplainers = mountExplainers(row.querySelector(".checkpoint-explainers"), checkpoint, localize,
       () => { details.open = true; });
     link.addEventListener("click", () => { details.open = true; });
