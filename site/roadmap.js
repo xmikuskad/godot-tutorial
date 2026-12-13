@@ -185,7 +185,7 @@ export function mountRoadmap() {
     routePoint.className = "route-point";
     route.append(routePoint);
     const details = row.querySelector(".checkpoint-projects");
-    if (projectList.querySelector("#score-attack-arena")) mountArenaGuide(projectList, localize);
+    if (projectList.querySelector("#score-attack-arena")) mountArenaGuide(details, localize);
     const localizeExplainers = mountExplainers(row.querySelector(".checkpoint-explainers"), checkpoint, localize,
       () => { details.open = true; });
     link.addEventListener("click", () => { details.open = true; });

@@ -117,13 +117,18 @@ const stages = [
   },
 ];
 
-export function mountArenaGuide(list, localize) {
-  const guide = document.createElement("details");
+export function mountArenaGuide(projectChoices, localize) {
+  const guide = document.createElement("section");
   guide.className = "arena-guide";
-  const summary = document.createElement("summary");
-  localize(summary, {
-    en: "First project · Score-attack arena practice guide",
-    sk: "Prvý projekt · Praktický sprievodca arénou na skóre",
+  const heading = document.createElement("h3");
+  localize(heading, {
+    en: "Your main learning path · Score-attack arena",
+    sk: "Tvoja hlavná cesta učenia · Aréna na skóre",
+  });
+  const introduction = document.createElement("p");
+  localize(introduction, {
+    en: "Build this game yourself, one checkpoint at a time. All eight practice stages are listed here. The other project ideas below are optional alternatives.",
+    sk: "Túto hru si vytvoríš sám, krok za krokom. Tu nájdeš všetkých osem praktických etáp. Ostatné námety nižšie sú voliteľné alternatívy.",
   });
   const pack = document.createElement("a");
   pack.href = "./arena.zip";
@@ -190,8 +195,8 @@ export function mountArenaGuide(list, localize) {
     sk: "Uveď krok, očakávaný výsledok a čo sa stalo. Najprv sa opýtaj, kam sa pozrieť. Potom si vypýtaj dva prístupy a ich výhody a nevýhody. Ďalej žiadaj jednu kontrolu v editore alebo debuggeri. Až keď ju potrebuješ, výslovne si vypýtaj krátku ukážku v GDScripte.",
   });
   hints.append(title, note);
-  guide.append(summary, pack, figure, steps, hints);
-  list.before(guide);
+  guide.append(heading, introduction, pack, figure, steps, hints);
+  projectChoices.before(guide);
 }
 
 const tiers = [

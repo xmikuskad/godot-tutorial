@@ -581,11 +581,23 @@ h3 {
 .publishing-guide { border-bottom: 1px solid var(--line); background: var(--paper-bright); }
 .publishing-guide:first-child { border-top: 1px solid var(--line); }
 .publishing-guide summary { padding: 0.85rem 1rem; color: var(--blue-deep); font-weight: 720; cursor: pointer; }
-.arena-guide { overflow-wrap: anywhere; }
+.arena-guide {
+  margin: 0.6rem 0 1.15rem;
+  padding: clamp(0.9rem, 3vw, 1.35rem);
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--blue-deep);
+  background: var(--paper-bright);
+  overflow-wrap: anywhere;
+}
+.arena-guide > h3 { margin: 0 0 0.5rem; font: 600 clamp(1.3rem, 2.5vw, 1.65rem)/1.2 var(--display); }
+.arena-guide > p { max-width: 70ch; margin-bottom: 0.65rem; color: var(--muted); }
+.arena-guide > a { display: inline-block; margin-bottom: 0.4rem; color: var(--blue-deep); font-weight: 700; }
 .arena-guide figure { margin: 1rem 0; max-width: 79ch; }
 .arena-guide img { display: block; width: 100%; height: auto; }
 .arena-guide figcaption, .arena-guide .references { margin-top: 0.5rem; font-size: 0.88rem; }
 .arena-guide .references { margin-bottom: 0.65rem; }
+.arena-guide > details { max-width: 79ch; padding-top: 0.55rem; border-top: 1px solid var(--line); }
+.arena-guide > details > summary { color: var(--blue-deep); cursor: pointer; font-weight: 700; }
 
 .publishing-steps { max-width: 79ch; margin: 0; padding: 0.5rem 1.2rem 1.1rem 2.65rem; }
 .publishing-steps > li { margin-bottom: 0.9rem; }
@@ -638,6 +650,7 @@ h3 {
   .checkpoint-marker { flex-direction: row; align-items: center; padding: 0.6rem 1rem; border-right: 0; border-bottom: 1px solid var(--line); }
   .marker-number { font-size: 1.6rem; }
   .checkpoint-content { padding: 1.2rem 1rem 1.15rem; }
+  .publishing-steps { padding-left: 1.75rem; padding-right: 0.2rem; }
   .project-list { grid-template-columns: 1fr; }
   .site-footer { width: min(var(--content-width), calc(100% - 2rem)); min-height: 92px; align-items: flex-start; justify-content: center; flex-direction: column; gap: 0.2rem; padding: 1rem 0; }
 }

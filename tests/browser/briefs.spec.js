@@ -20,7 +20,8 @@ test("the three Windows briefs stay open and translate together on mobile", asyn
     }
     english.push(await brief.locator("dd").allTextContents());
   }
-  await expect(page.getByText(/First project · Score-attack/)).toBeVisible();
+  await expect(page.getByText(/Your main learning path · Score-attack arena/)).toBeVisible();
+  await expect(page.locator(".checkpoint-projects summary")).toContainText("Alternative projects (optional)");
   await page.getByRole("button", { name: "SK" }).click();
   for (const [index, brief] of (await briefs.all()).entries()) {
     await expect(brief.locator("dl")).toBeVisible();
@@ -34,7 +35,7 @@ test("the three Windows briefs stay open and translate together on mobile", asyn
       expect(text).not.toEqual(english[index][step]);
     });
   }
-  await expect(page.getByText(/Prvý projekt · Praktický/)).toBeVisible();
+  await expect(page.getByText(/Tvoja hlavná cesta učenia · Aréna na skóre/)).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });
 
@@ -43,7 +44,10 @@ test("arena practice steps, hint requests and asset download work in both langua
   await page.goto("./");
   await page.getByRole("button", { name: "EN" }).click();
   const guide = page.locator(".arena-guide");
-  await guide.getByText(/First project/).click();
+  await expect(guide.getByRole("heading", { name: "Your main learning path · Score-attack arena" })).toBeVisible();
+  await expect(guide.locator("li")).toHaveCount(8);
+  await expect(guide.locator("li").first()).toBeVisible();
+  await expect(guide.locator("li").last()).toBeVisible();
   await guide.getByText("How to ask for a hint").click();
   await expect(guide.getByText(/First ask where to look/)).toBeVisible();
   const steps = guide.locator("li");
