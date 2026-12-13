@@ -100,7 +100,7 @@ for (const locale of roadmapLocales) {
         await expect(pitch.getByRole("heading")).not.toBeEmpty();
         await expect(pitch.getByText(locale.genres[checkpoint][option], { exact: true })).toBeVisible();
         await expect(pitch.locator(".project-platform")).toHaveText(expectedPlatforms[checkpoint][option]);
-        await expect(pitch.getByText(/^(Windows|Android)$/)).toHaveCount(1);
+        await expect(pitch.locator(".project-platform")).toHaveCount(1);
       }
 
       const genres = await options.locator(".project-genre").allTextContents();
