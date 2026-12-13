@@ -20,8 +20,9 @@ test("the three Windows briefs stay open and translate together on mobile", asyn
     }
     english.push(await brief.locator("dd").allTextContents());
   }
-  await expect(page.getByText(/Your main learning path · Score-attack arena/)).toBeVisible();
-  await expect(page.locator("#checkpoint-01 .checkpoint-projects > summary")).toHaveText("Alternative projects (optional)");
+  await expect(page.getByText(/No project is selected yet/)).toBeVisible();
+  await expect(page.locator("#checkpoint-01 .checkpoint-projects > summary")).toHaveText("Choose your first project");
+  await expect(page.locator("#score-attack-arena .arena-guide figure")).toBeHidden();
   await page.getByRole("button", { name: "SK" }).click();
   for (const [index, brief] of (await briefs.all()).entries()) {
     await expect(brief.locator("dl")).toBeVisible();
@@ -35,7 +36,8 @@ test("the three Windows briefs stay open and translate together on mobile", asyn
       expect(text).not.toEqual(english[index][step]);
     });
   }
-  await expect(page.getByText(/Tvoja hlavná cesta učenia · Aréna na skóre/)).toBeVisible();
+  await expect(page.getByText(/Zatiaľ nemáš vybraný projekt/)).toBeVisible();
+  await expect(page.locator("#checkpoint-01 .checkpoint-projects > summary")).toHaveText("Vyber si prvý projekt");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });
 
@@ -44,7 +46,13 @@ test("arena practice steps, hint requests and asset download work in both langua
   await page.goto("./");
   await page.getByRole("button", { name: "EN" }).click();
   const guide = page.locator(".arena-guide");
-  await expect(guide.getByRole("heading", { name: "Your main learning path · Score-attack arena" })).toBeVisible();
+  const projectOptions = page.locator("#checkpoint-01 .checkpoint-projects");
+  if (!(await projectOptions.locator(".project-list").isVisible())) {
+    await projectOptions.locator(":scope > summary").click();
+  }
+  await expect(projectOptions.locator(".project-list > li")).toHaveCount(3);
+  await expect(guide.locator("figure")).toBeHidden();
+  await guide.locator(":scope > summary").click();
   await expect(guide.locator("li")).toHaveCount(8);
   await expect(guide.locator("li").first()).toBeVisible();
   await expect(guide.locator("li").last()).toBeVisible();
@@ -96,6 +104,7 @@ test("arena practice steps, hint requests and asset download work in both langua
   await expect(guide.getByRole("link", { name: /Download sprites/ })).toHaveAttribute("href", "./arena.zip");
   await page.getByRole("button", { name: "SK" }).click();
   await expect(guide.getByText(/Najprv sa opýtaj/)).toBeVisible();
+  await expect(guide.locator(":scope > summary")).toHaveText("Pozrieť podrobný návod pre arénu na skóre");
   await expect(image).toHaveAttribute("alt", /Tyrkysová šípka.*zlatými kosoštvorcami/);
   await expect(guide.locator("figcaption")).toContainText("Ilustračný návrh");
   await checkStages();

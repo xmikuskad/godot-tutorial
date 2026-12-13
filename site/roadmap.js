@@ -169,6 +169,15 @@ export function mountRoadmap() {
       mountBrief(pitch, localize);
       projectList.append(pitch);
     }
+    if (checkpoint.id === "checkpoint-01") {
+      const choiceNote = document.createElement("p");
+      choiceNote.className = "project-choice-note";
+      localize(choiceNote, {
+        en: "No project is selected yet. Compare the three ideas below, then choose which one you want to build first.",
+        sk: "Zatiaľ nemáš vybraný projekt. Porovnaj si tri námety nižšie a potom si vyber, ktorý chceš vytvoriť ako prvý.",
+      });
+      projectList.before(choiceNote);
+    }
 
     const indexRow = document.createElement("li");
     const link = document.createElement("a");
@@ -185,7 +194,9 @@ export function mountRoadmap() {
     routePoint.className = "route-point";
     route.append(routePoint);
     const details = row.querySelector(".checkpoint-projects");
-    if (projectList.querySelector("#score-attack-arena")) mountArenaGuide(details, localize);
+    if (projectList.querySelector("#score-attack-arena")) {
+      mountArenaGuide(projectList.querySelector("#score-attack-arena"), localize);
+    }
     const localizeExplainers = mountExplainers(row.querySelector(".checkpoint-explainers"), checkpoint, localize,
       () => { details.open = true; });
     link.addEventListener("click", () => { details.open = true; });
@@ -204,7 +215,7 @@ export function mountRoadmap() {
       projectList.setAttribute("aria-label", copy.projectOptions);
       patternLabel.textContent = copy.patternsLabel;
       summary.textContent = checkpoint.id === "checkpoint-01"
-        ? copy.alternativeProjectOptions
+        ? copy.firstProjectChoice
         : copy.projectOptions;
       localizeExplainers(copy);
       confidenceSummary.textContent = copy.confidenceSummary;

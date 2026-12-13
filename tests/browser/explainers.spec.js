@@ -11,7 +11,7 @@ test("keeps theory optional and links a signal example directly to its game idea
   await theory.click();
   await expect(basics.getByRole("heading", { name: "Signals", exact: true })).toBeVisible();
   await expect(basics.getByText(/A pickup can announce that it was collected/)).toBeVisible();
-  await basics.getByText("Alternative projects (optional)", { exact: true }).click();
+  await basics.getByText("Choose your first project", { exact: true }).click();
   await expect(basics.getByRole("heading", { name: "Score-attack arena", exact: true })).toHaveCount(0);
   await basics.getByRole("link", { name: "Score-attack arena", exact: true }).first().click();
   await expect(page).toHaveURL(/#score-attack-arena$/);
