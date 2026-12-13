@@ -21,7 +21,7 @@ test("the three Windows briefs stay open and translate together on mobile", asyn
     english.push(await brief.locator("dd").allTextContents());
   }
   await expect(page.getByText(/Your main learning path · Score-attack arena/)).toBeVisible();
-  await expect(page.locator(".checkpoint-projects summary")).toContainText("Alternative projects (optional)");
+  await expect(page.locator("#checkpoint-01 .checkpoint-projects > summary")).toHaveText("Alternative projects (optional)");
   await page.getByRole("button", { name: "SK" }).click();
   for (const [index, brief] of (await briefs.all()).entries()) {
     await expect(brief.locator("dl")).toBeVisible();

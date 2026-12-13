@@ -203,7 +203,9 @@ export function mountRoadmap() {
       conceptList.setAttribute("aria-label", copy.conceptListLabel);
       projectList.setAttribute("aria-label", copy.projectOptions);
       patternLabel.textContent = copy.patternsLabel;
-      summary.textContent = copy.projectOptions;
+      summary.textContent = checkpoint.id === "checkpoint-01"
+        ? copy.alternativeProjectOptions
+        : copy.projectOptions;
       localizeExplainers(copy);
       confidenceSummary.textContent = copy.confidenceSummary;
       confidenceNote.textContent = copy.confidenceNote;

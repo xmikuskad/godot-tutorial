@@ -92,7 +92,7 @@ for (const locale of roadmapLocales) {
       await expect(card.locator(".checkpoint-patterns span")).not.toBeEmpty();
 
       const options = card.getByRole("list", { name: locale.options, exact: true });
-      if (checkpoint !== 0) await card.getByText(locale.options, { exact: true }).click();
+      if (checkpoint !== 0) await card.locator(".checkpoint-projects > summary").click();
       await expect(options.getByRole("listitem")).toHaveCount(3);
 
       for (let option = 0; option < 3; option++) {

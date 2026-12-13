@@ -5,21 +5,21 @@ test("keeps theory optional and links a signal example directly to its game idea
   await page.getByRole("button", { name: "EN" }).click();
   const basics = page.getByRole("article", { name: /Godot basics/ });
   const theory = basics.getByText("Optional theory", { exact: true });
-  await expect(basics.getByRole("heading", { name: "Score-attack arena" })).toBeVisible();
+  await expect(basics.getByRole("heading", { name: "Score-attack arena", exact: true })).toBeVisible();
   await expect(basics.getByRole("heading", { name: "Signals", exact: true })).toHaveCount(0);
 
   await theory.click();
   await expect(basics.getByRole("heading", { name: "Signals", exact: true })).toBeVisible();
   await expect(basics.getByText(/A pickup can announce that it was collected/)).toBeVisible();
-  await basics.getByText("Three game ideas", { exact: true }).click();
-  await expect(basics.getByRole("heading", { name: "Score-attack arena" })).toHaveCount(0);
+  await basics.getByText("Alternative projects (optional)", { exact: true }).click();
+  await expect(basics.getByRole("heading", { name: "Score-attack arena", exact: true })).toHaveCount(0);
   await basics.getByRole("link", { name: "Score-attack arena", exact: true }).first().click();
   await expect(page).toHaveURL(/#score-attack-arena$/);
-  await expect(basics.getByRole("heading", { name: "Score-attack arena" })).toBeInViewport();
+  await expect(basics.getByRole("heading", { name: "Score-attack arena", exact: true })).toBeInViewport();
 
   await theory.click();
   await expect(basics.getByRole("heading", { name: "Signals", exact: true })).toHaveCount(0);
-  await expect(basics.getByRole("heading", { name: "Score-attack arena" })).toBeVisible();
+  await expect(basics.getByRole("heading", { name: "Score-attack arena", exact: true })).toBeVisible();
 });
 
 test("lets a new learner read capstone theory in either language without losing their place", async ({ page }) => {
@@ -58,7 +58,7 @@ for (const locale of [
       const theory = card.locator(".checkpoint-explainers");
       const ideas = card.getByRole("list", { name: locale.projects, exact: true });
       await expect(theory.getByRole("heading")).toHaveCount(0);
-      if (!(await ideas.isVisible())) await card.getByText(locale.projects, { exact: true }).click();
+      if (!(await ideas.isVisible())) await card.locator(".checkpoint-projects > summary").click();
       const titles = await ideas.getByRole("heading").allTextContents();
       await expect(ideas.getByRole("heading")).toHaveCount(3);
 
