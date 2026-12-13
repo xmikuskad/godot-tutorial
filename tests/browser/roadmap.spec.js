@@ -99,7 +99,7 @@ for (const locale of roadmapLocales) {
         const pitch = options.getByRole("listitem").nth(option);
         await expect(pitch.getByRole("heading")).not.toBeEmpty();
         await expect(pitch.getByText(locale.genres[checkpoint][option], { exact: true })).toBeVisible();
-        await expect(pitch.getByText(expectedPlatforms[checkpoint][option], { exact: true })).toBeVisible();
+        await expect(pitch.locator(".project-platform")).toHaveText(expectedPlatforms[checkpoint][option]);
         await expect(pitch.getByText(/^(Windows|Android)$/)).toHaveCount(1);
       }
 
