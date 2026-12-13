@@ -49,6 +49,40 @@ test("arena practice steps, hint requests and asset download work in both langua
   const steps = guide.locator("li");
   await expect(steps).toHaveCount(8);
   await expect(steps.locator("details")).toHaveCount(24);
+  const image = guide.locator("figure img");
+  await expect(image).toHaveAttribute("src", "./assets/score-arena-concept.png");
+  await expect(image).toHaveAttribute("alt", /cyan arrow.*gold diamonds/);
+  await expect(guide.locator("figcaption")).toContainText("Illustrative visual target");
+  await image.scrollIntoViewIfNeeded();
+  await expect.poll(() => image.evaluate(node => node.naturalWidth)).toBeGreaterThan(0);
+  const topics = [
+    ["Node2D"],
+    ["CharacterBody2D", "Sprite2D", "CollisionShape2D"],
+    ["_physics_process()", "Input.get_vector()", "velocity", "move_and_slide()"],
+    ["Area2D", "CollisionShape2D", "body_entered", "collision_mask", "Label.text", "call_deferred()"],
+    ["Timer.timeout", "wait_time", "PackedScene.instantiate()", "Node.add_child()", "VisibleOnScreenNotifier2D", "screen_exited", "queue_free()"],
+    ["SceneTree.reload_current_scene()", "Debugger"],
+    ["CanvasLayer", "Control", "Label", "AudioStreamPlayer"],
+    ["Windows Desktop", "Export Project", ".pck"],
+  ];
+  const references = [
+    ["tutorials/best_practices/scene_organization", "classes/class_node2d"],
+    ["getting_started/step_by_step/nodes_and_scenes", "classes/class_node", "classes/class_characterbody2d", "classes/class_sprite2d", "classes/class_collisionshape2d"],
+    ["classes/class_characterbody2d", "classes/class_input"],
+    ["classes/class_area2d", "classes/class_collisionobject2d", "classes/class_collisionshape2d", "classes/class_node", "classes/class_label", "getting_started/step_by_step/signals"],
+    ["classes/class_timer", "classes/class_packedscene", "classes/class_node", "classes/class_visibleonscreennotifier2d", "classes/class_area2d"],
+    ["classes/class_scenetree", "tutorials/scripting/debug/debugger_panel"],
+    ["classes/class_canvaslayer", "classes/class_control", "classes/class_label", "classes/class_audiostreamplayer"],
+    ["tutorials/export/exporting_projects", "tutorials/export/exporting_for_windows"],
+  ];
+  async function checkStages() {
+    for (const [index, stage] of (await steps.all()).entries()) {
+      for (const topic of topics[index]) await expect(stage.locator(":scope > p")).toContainText(topic);
+      const links = await stage.locator("a").evaluateAll(nodes => nodes.map(node => node.href));
+      expect(links).toEqual(references[index].map(path => `https://docs.godotengine.org/en/4.7/${path}.html`));
+    }
+  }
+  await checkStages();
   const first = steps.first();
   for (const label of ["Hint", "Compare approaches", "Spoiler · Diagnostic check"]) {
     await first.getByText(label, { exact: true }).press("Enter");
@@ -58,6 +92,9 @@ test("arena practice steps, hint requests and asset download work in both langua
   await expect(guide.getByRole("link", { name: /Download sprites/ })).toHaveAttribute("href", "./arena.zip");
   await page.getByRole("button", { name: "SK" }).click();
   await expect(guide.getByText(/Najprv sa opýtaj/)).toBeVisible();
+  await expect(image).toHaveAttribute("alt", /Tyrkysová šípka.*zlatými kosoštvorcami/);
+  await expect(guide.locator("figcaption")).toContainText("Ilustračný návrh");
+  await checkStages();
   await expect(steps.last()).toContainText("Windows Desktop");
   await expect(first.getByText(/Prejdi si skóre/)).toBeVisible();
   await expect(first.locator("summary")).toHaveText(["Nápoveda", "Porovnanie prístupov", "Spojler · Kontrola"]);

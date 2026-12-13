@@ -109,8 +109,8 @@ export function mountRoadmap() {
     renderProgress();
   });
 
-  function localize(element, text) {
-    updateText.push((language) => { element.textContent = text[language]; });
+  function localize(element, text, property = "textContent") {
+    updateText.push((language) => { element[property] = text[language]; });
   }
 
   function addCheckpoint(checkpoint, position) {

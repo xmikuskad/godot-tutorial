@@ -18,6 +18,7 @@ Start with [SPEC.md](SPEC.md) when planning or changing the product, its curricu
 | Optional itch.io and Google Play website guides | [publishing.js](../../site/publishing.js) and [platforms-assets-publishing.md](research/platforms-assets-publishing.md). Recheck the official sources before updating policy numbers. |
 | Comparing checkpoint 1 projects before choosing an order | [Three overview briefs](../../site/briefs.js) |
 | Checkpoint 1 selected game | [Arena checklist and assets](../../projects/score-attack-arena/README.md), [bilingual practice guide](../../site/arena-guide.js) |
+| Godot API references used by the arena guide | [Verified Godot 4.7 node and method references](research/score-arena-node-references.md) |
 | Preparing the selected game for implementation | The relevant checkpoint in [ROADMAP.md](ROADMAP.md); add project-specific assets and implementation detail after the learner gives an order |
 | Creating or updating GitHub issues | [issue-tracker.md](../agents/issue-tracker.md) |
 

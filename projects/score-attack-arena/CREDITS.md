@@ -27,3 +27,15 @@ Keep this record with your project and review the applicable generation terms be
 
 Na týchto päť vygenerovaných súborov sa nevzťahuje licencia externého balíka.
 Záznam si ponechaj pri projekte a pred zverejnením over podmienky generovania.
+
+## Guide illustration / Ilustrácia sprievodcu
+
+[score-arena-concept.png](https://github.com/xmikuskad/godot-tutorial/blob/master/site/assets/score-arena-concept.png) · OpenAI built-in `image_gen` · 2026-12-13
+
+Generated from the text below for the website. The illustration is separate from the five downloadable game assets. Check the generation terms before reuse.
+
+Ilustráciu pre web vytvoril vstavaný nástroj OpenAI podľa textu nižšie. Obrázok je samostatný a nepatrí medzi päť herných podkladov v ZIP. Pred ďalším použitím over podmienky generovania.
+
+### Original prompt / Pôvodné zadanie
+
+> Use case: stylized-concept. Asset type: a visual target illustration embedded in a Godot learning tutorial for a learner-built 2D game. Primary request: show one playable screen of a compact top-down score-attack arena. Scene/backdrop: a single rectangular midnight-navy arena bounded by four clear walls, viewed directly from above. Subject: one small cyan arrow-shaped player, one coral-red spiked-eye enemy approaching from an edge, and two distinct golden diamond score pickups with ample space between them. Add only a restrained floor marking if it helps judge movement and arena bounds. Include a slim, legible HUD across the top reading exactly ‘SCORE 04’ and ‘BEST 09’, no other words. Style/medium: polished hand-crafted 2D game concept screenshot, crisp flat vector-like forms with restrained subtle shading; cyan player, coral enemy, gold pickup, dark blue arena; not pixel art. Composition/framing: wide 16:9 full screen, no device frame, enough empty gameplay space to see the player, enemy, pickups and wall limits. Lighting/mood: calm, readable, playful arcade tension. Constraints: this is a concept reference, not a finished production screenshot; simple enough for a Godot beginner to reproduce with a few sprites, CollisionShape2D outlines and Control labels. Avoid: extra enemies, weapons, bullets, particles, explosions, level scenery, gradients, photorealism, watermark, logo, any text other than the exact HUD labels.

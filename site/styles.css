@@ -581,6 +581,12 @@ h3 {
 .publishing-guide { border-bottom: 1px solid var(--line); background: var(--paper-bright); }
 .publishing-guide:first-child { border-top: 1px solid var(--line); }
 .publishing-guide summary { padding: 0.85rem 1rem; color: var(--blue-deep); font-weight: 720; cursor: pointer; }
+.arena-guide { overflow-wrap: anywhere; }
+.arena-guide figure { margin: 1rem 0; max-width: 79ch; }
+.arena-guide img { display: block; width: 100%; height: auto; }
+.arena-guide figcaption, .arena-guide .references { margin-top: 0.5rem; font-size: 0.88rem; }
+.arena-guide .references { margin-bottom: 0.65rem; }
+
 .publishing-steps { max-width: 79ch; margin: 0; padding: 0.5rem 1.2rem 1.1rem 2.65rem; }
 .publishing-steps > li { margin-bottom: 0.9rem; }
 .publishing-steps > li:last-child { margin-bottom: 0; }
